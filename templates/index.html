@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket Chat</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <h2>Chat en tiempo real</h2>
+    <ul id="mensajes"></ul>
+    <input id="mensaje" autocomplete="off" placeholder="Escribe un mensajillo......"/>
+    <button onclick="enviar()">Enviar</button>
+    <script>
+        const socket = io();
+        socket.on("message", function (msg) {
+            const li = document.createElement("li");
+            li.textContent = msg;
+            document.getElementById("mensajes").appendChild(li);
+        });
+        function enviar(){
+            const input = document.getElementById("mensaje");
+            const mensaje = input.value;
+            socket.send(mensaje);
+            input.value = "";
+        }
+    </script>
+</body>
+</html>
